@@ -1,0 +1,430 @@
+{
+"black": [
+{
+"text": "The coroner ruled it an accident, despite _____.",
+"pick": 1
+},
+{
+"text": "Grandma's last words were \"_____.\"",
+"pick": 1
+},
+{
+"text": "We are gathered here today to remember Steve, who was tragically taken from us by _____.",
+"pick": 1
+},
+{
+"text": "Doctor, give it to me straight. Is it _____?",
+"pick": 1
+},
+{
+"text": "In lieu of flowers, the family requests _____.",
+"pick": 1
+},
+{
+"text": "My will leaves everything to _____.",
+"pick": 1
+},
+{
+"text": "Police found the basement full of _____.",
+"pick": 1
+},
+{
+"text": "The black box recorded only one word: \"_____.\"",
+"pick": 1
+},
+{
+"text": "This year's company retreat features team-building through _____.",
+"pick": 1
+},
+{
+"text": "Due to budget cuts, the ambulance has been replaced with _____.",
+"pick": 1
+},
+{
+"text": "Heaven is real, but it's mostly _____.",
+"pick": 1
+},
+{
+"text": "Hell is an eternity of _____.",
+"pick": 1
+},
+{
+"text": "What's in the freezer?",
+"pick": 1
+},
+{
+"text": "What finally killed me?",
+"pick": 1
+},
+{
+"text": "What did the autopsy find?",
+"pick": 1
+},
+{
+"text": "What will they engrave on my tombstone?",
+"pick": 1
+},
+{
+"text": "What keeps the night shift at the morgue entertained?",
+"pick": 1
+},
+{
+"text": "When civilization collapses, I will trade in _____.",
+"pick": 1
+},
+{
+"text": "The survivors rebuilt society around _____.",
+"pick": 1
+},
+{
+"text": "Our family recipe's secret ingredient is _____.",
+"pick": 1
+},
+{
+"text": "I knew the date was over when they brought up _____.",
+"pick": 1
+},
+{
+"text": "The séance took a turn when Grandpa started describing _____.",
+"pick": 1
+},
+{
+"text": "The therapist put down the notepad and said, \"Wow. _____.\"",
+"pick": 1
+},
+{
+"text": "Side effects may include dizziness, nausea, and _____.",
+"pick": 1
+},
+{
+"text": "Your call is important to us. Please enjoy _____ while you wait.",
+"pick": 1
+},
+{
+"text": "Kids, sit down. It's time we talked about _____.",
+"pick": 1
+},
+{
+"text": "The cult seemed nice until _____.",
+"pick": 1
+},
+{
+"text": "Nothing ruins an open casket like _____.",
+"pick": 1
+},
+{
+"text": "Ten years sober, and then came _____.",
+"pick": 1
+},
+{
+"text": "I would like to thank the parole board, and also _____.",
+"pick": 1
+},
+{
+"text": "Breaking news: scientists confirm the afterlife is just _____.",
+"pick": 1
+},
+{
+"text": "For just $19.99 a month, you too can own _____.",
+"pick": 1
+},
+{
+"text": "The last thing I saw before the airbag was _____.",
+"pick": 1
+},
+{
+"text": "They said the surgery went well, apart from _____.",
+"pick": 1
+},
+{
+"text": "First came _____. Then came the lawsuit over _____.",
+"pick": 2
+},
+{
+"text": "The funeral was going fine until _____ met _____.",
+"pick": 2
+},
+{
+"text": "I survived _____ only to be taken out by _____.",
+"pick": 2
+},
+{
+"text": "Cause of death: _____, complicated by _____.",
+"pick": 2
+},
+{
+"text": "In a shocking twist, _____ was _____ the whole time.",
+"pick": 2
+},
+{
+"text": "Step 1: _____. Step 2: _____. Step 3: Flee the country.",
+"pick": 2
+},
+{
+"text": "The eulogy was going well until the priest mentioned _____.",
+"pick": 1
+},
+{
+"text": "My therapist has a new boat thanks to _____.",
+"pick": 1
+},
+{
+"text": "The obituary was brief: \"Survived by _____.\"",
+"pick": 1
+},
+{
+"text": "Police say the suspect was lured with _____.",
+"pick": 1
+},
+{
+"text": "The true crime documentary about my family is titled \"_____.\"",
+"pick": 1
+},
+{
+"text": "At the pearly gates, Saint Peter just holds up _____ and raises an eyebrow.",
+"pick": 1
+},
+{
+"text": "HR regrets to inform you that your position has been filled by _____.",
+"pick": 1
+},
+{
+"text": "The paramedics couldn't stop laughing at _____.",
+"pick": 1
+},
+{
+"text": "What did they bury with me, against my wishes?",
+"pick": 1
+},
+{
+"text": "Why was the funeral moved to a parking lot?",
+"pick": 1
+},
+{
+"text": "New from the funeral home: the _____ package.",
+"pick": 1
+},
+{
+"text": "The last voicemail was forty seconds of _____.",
+"pick": 1
+},
+{
+"text": "I'm not saying I'm a bad person, but I did bring _____ to a wake.",
+"pick": 1
+},
+{
+"text": "Archaeologists of the future will assume we worshipped _____.",
+"pick": 1
+},
+{
+"text": "The hospital's new mascot is _____.",
+"pick": 1
+},
+{
+"text": "The ransom note demanded _____.",
+"pick": 1
+},
+{
+"text": "My doctor said I have six months, so I'm spending them on _____ and _____.",
+"pick": 2
+},
+{
+"text": "The will was clear: before anyone gets a cent, _____ must survive _____.",
+"pick": 2
+},
+{
+"text": "Tonight on a very special episode: _____ learns the truth about _____.",
+"pick": 2
+},
+{
+"text": "Grandma survived two wars and _____, only to be killed by _____.",
+"pick": 2
+}
+],
+"white": [
+"An open casket and a strong breeze.",
+"The urn that was actually a coffee tin.",
+"Grandpa's ashes in the air conditioning.",
+"A eulogy that runs out of nice things after nine seconds.",
+"Fighting over the will while the body is still warm.",
+"The morgue's two-for-one Tuesday.",
+"A pre-owned pacemaker.",
+"Waking up during the autopsy.",
+"The surgeon saying \"oops\" and then \"oh well.\"",
+"A tumor with a personality.",
+"WebMD being right this time.",
+"Life support on a free trial.",
+"Unplugging Dad to charge my phone.",
+"A hospice nurse with a betting pool.",
+"The organ donor who isn't quite finished.",
+"A transplant from a confirmed asshole.",
+"Dying alone and being found by the smell.",
+"Being eaten by your own cats in order of affection.",
+"A skeleton still waiting on hold.",
+"My own disappointing funeral.",
+"Three mourners, and one is there for the sandwiches.",
+"A gravestone with a typo.",
+"The worm that gets to eat my face.",
+"Burying the hamster a little early.",
+"A clown at the deathbed.",
+"The last words \"watch this.\"",
+"Natural causes, such as a bear.",
+"A woodchipper with a suspicious warranty.",
+"The neighbor's surprisingly large freezer.",
+"Dissolving evidence in the good bathtub.",
+"A shovel, some lime, and a long weekend.",
+"The body in the trunk making a fair point.",
+"A cannibal's honest restaurant review.",
+"Long pig sliders.",
+"Finding a wedding ring in the sausage.",
+"The human centipede's HR department.",
+"A support group with a body count.",
+"My therapist quietly starting to cry.",
+"The void, but it's hiring.",
+"The crushing certainty that nothing matters.",
+"Being forgotten within a single generation.",
+"Peaking at age nine.",
+"A midlife crisis that turns out to be an end-of-life crisis.",
+"Realizing your parents were just guessing.",
+"Becoming a cautionary tale.",
+"A retirement plan that is just dying at your desk.",
+"Mandatory fun at the company that just fired you.",
+"Laying off the grief counselor.",
+"A pizza party instead of a safety rail.",
+"Unpaid overtime in hell.",
+"The intern who fell into the machinery.",
+"Updating the \"days without an incident\" sign to zero, again.",
+"Selling a kidney to make rent.",
+"Medical debt that outlives you.",
+"A GoFundMe for a tooth.",
+"Insurance denying the ambulance.",
+"Subscription-based oxygen.",
+"An ad that plays during your final breath.",
+"The billionaire's bunker door locking from the outside.",
+"Drawing straws in the lifeboat.",
+"Eating the weakest member of the book club.",
+"The last human, and they're a timeshare salesman.",
+"Nuclear winter fashion week.",
+"A meteor with excellent timing.",
+"The sun finally giving up.",
+"A plague, but make it artisanal.",
+"The rapture, and nobody from this house qualifies.",
+"Satan's disappointed sigh.",
+"God reading your search history at the gates.",
+"A séance where Grandma only wants to complain.",
+"A ghost who watches you masturbate and takes notes.",
+"Haunting my enemies on a strict schedule.",
+"The doll that blinks when you're not looking.",
+"Teeth. Just so many loose teeth.",
+"A jar labeled \"Kevin.\"",
+"The mole that started whispering.",
+"A colonoscopy performed by a mime.",
+"Explosive diarrhea at the wake.",
+"An erection at the crematorium.",
+"Autoerotic asphyxiation with a bungee cord.",
+"Sexting the wrong widow.",
+"Hooking up in the funeral home parking lot.",
+"A dating profile that says \"recently acquitted.\"",
+"Being catfished by the coroner.",
+"My ex, on fire, asking for closure.",
+"Roadkill brunch.",
+"Taxidermying a loved one in a fun pose.",
+"A mummy with unresolved issues.",
+"The black box recording of me screaming first.",
+"An airbag full of bees.",
+"A skydiving instructor going through a divorce.",
+"The dentist who doesn't believe in anesthetic.",
+"Lasik by candlelight.",
+"A self-checkout guillotine.",
+"The roller coaster's one leftover bolt.",
+"A lifetime warranty that was very short.",
+"Checking the pulse, then checking the wallet.",
+"Laughing hysterically at the worst possible moment.",
+"Saying \"at least it was quick\" when it was not.",
+"The sweet release of a cancelled plan, permanently.",
+"An orphaned left shoe on the highway.",
+"Grief, but with a laugh track.",
+"A time capsule full of regrets.",
+"The quiet part of the family reunion where someone confesses.",
+"A will that leaves everything to the dog's lawyer.",
+"Accidentally liking a photo from the obituary.",
+"The complimentary mint in the coffin.",
+"Speed-dating at the hospice.",
+"A very casual approach to amputation.",
+"The hearse getting a parking ticket.",
+"Cremation coupons.",
+"A motivational poster in the execution chamber.",
+"My kidneys on a payment plan.",
+"A tasteful pyramid of skulls.",
+"The lifeguard who believes in natural selection.",
+"Forgetting which grave is the empty one.",
+"A bone saw and a can-do attitude.",
+"The smell coming from the crawl space.",
+"An apology tattooed on a severed hand.",
+"Being outlived by a gas station sandwich.",
+"The slow, wet cough nobody mentions.",
+"A bouncy castle in a thunderstorm.",
+"Waving back at the thing in the window.",
+"Dying during the terms and conditions.",
+"The dentist appointment Grandma's calendar still reminds us about.",
+"A \"World's Okayest Dad\" mug, buried with full honors.",
+"Reheating fish in the crematorium.",
+"The funeral home's loyalty card, two stamps from a free one.",
+"An autocorrected condolence text: \"Sorry for your lunch.\"",
+"Passing around the urn like a bong.",
+"A pallbearer with butterfingers.",
+"The fitness tracker congratulating a corpse on a restful night.",
+"Dad's voicemail, still asking me to leave a message.",
+"A surgeon who learned it all from a five-minute video.",
+"The anesthesiologist saying \"close enough.\"",
+"A kidney in a gas station cooler, next to the egg salad.",
+"Finding your own missing poster and disagreeing with the description.",
+"The lifeboat's strict no-fatties policy, decided by a skeleton.",
+"A search party that gives up at lunchtime.",
+"The hiker's diary entry that just says \"ate Brian.\"",
+"A wellness retreat with a surprisingly large compost pit.",
+"Scented candles to cover the smell of the roommate.",
+"Practicing my shocked face for the police.",
+"An alibi with a PowerPoint.",
+"The murder podcast getting my middle name wrong.",
+"Netflix casting someone ugly to play my victim.",
+"Returning a chainsaw, still wet.",
+"A very thorough neighbor and a very shallow grave.",
+"Bleach, bought in bulk, with a rewards card.",
+"The smart speaker quietly saving everything for the trial.",
+"A coworker's desk plant outliving them.",
+"HR asking the deceased to complete an exit survey.",
+"\"Per my last email,\" carved into a headstone.",
+"The office collecting five dollars for a coffin.",
+"A LinkedIn post about what my mother's death taught me about B2B sales.",
+"An out-of-office reply that will never be turned off.",
+"The boss calling during the eulogy.",
+"Dying at work and still being marked late.",
+"A crisis actor who's really going through it.",
+"The Roomba that found the body first.",
+"A parrot that has learned the last words.",
+"The dog looking at me like a rotisserie chicken.",
+"A funeral playlist accidentally set to shuffle.",
+"\"Another One Bites the Dust\" at full volume, graveside.",
+"An inflatable tube man at the memorial.",
+"A piñata that was definitely an urn.",
+"Glitter in the cremains.",
+"The open-mic portion of the funeral.",
+"A will reading with a confetti cannon.",
+"Grandpa's browser history, projected at the wake.",
+"The one aunt livestreaming the deathbed.",
+"A QR code on a tombstone that links to a mattress ad.",
+"Death, but he's clearly new at this.",
+"The Grim Reaper asking if I'd like to add a tip.",
+"A heaven with a two-drink minimum.",
+"Reincarnating as a urinal cake.",
+"Purgatory's hold music.",
+"Being a cursed object's third owner.",
+"A monkey's paw with a lawyer.",
+"The lump I've decided to name instead of get checked.",
+"A blood test that just says \"yikes.\"",
+"A pharmacist who laughs at my prescription.",
+"The mystery meat solving a cold case.",
+"A toe tag on a reusable grocery bag."
+]
+}

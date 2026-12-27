@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1236">
+  <title>Horrible Hands</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='3' y='1' width='10' height='14' rx='2' fill='%23ffb52e' stroke='%2315131c'/></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <canvas id="paint" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <div id="hud" class="hud" hidden>
+      <span class="tag">Room <b id="hud-room"></b></span>
+      <span class="tag" id="hud-round"></span>
+    </div>
+    <div class="bar-end">
+      <button type="button" id="music" class="btn small" aria-pressed="false">Music on</button>
+      <button type="button" id="mute" class="btn small" aria-pressed="false">Sound on</button>
+      <button type="button" id="leave" class="btn small coral" hidden>Leave</button>
+    </div>
+  </header>
+
+  <p id="net" class="banner" role="status" hidden>Connection lost. Reconnecting…</p>
+  <p id="error" class="toast" role="alert" hidden></p>
+
+  <main>
+    <section id="home" class="home">
+      <h1><canvas id="logo" width="132" height="54" role="img" aria-label="Horrible Hands"></canvas></h1>
+      <div class="card black hero"><p>Deal the cards, send the link, and ruin a friendship with <span class="blank"></span>.</p></div>
+      <form id="entry" class="panel">
+        <label for="name">Your name</label>
+        <input id="name" maxlength="20" autocomplete="nickname" required>
+        <label for="code">Room code <small>(only to join a game)</small></label>
+        <input id="code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <div class="row">
+          <button class="btn" value="join" id="join">Join game</button>
+          <button class="btn gold" value="create" id="create">Create game</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="game" hidden>
+      <ul id="players" class="players" aria-label="Players and scores"></ul>
+      <p id="status" class="status" role="status" tabindex="-1"></p>
+
+      <div id="lobby" class="panel" hidden>
+        <p class="bigcode" id="lobby-code"></p>
+        <label for="link">Invite link</label>
+        <div class="row">
+          <input id="link" readonly>
+          <button type="button" id="copy" class="btn">Copy link</button>
+        </div>
+      </div>
+
+      <div id="table" class="table"></div>
+
+      <div class="row actions">
+        <button type="button" id="start" class="btn gold" hidden>Deal the cards</button>
+        <button type="button" id="bot" class="btn" hidden>Add bot</button>
+        <button type="button" id="judge" class="btn gold" hidden>Award the point</button>
+        <button type="button" id="next" class="btn gold" hidden>Next round</button>
+      </div>
+
+      <div id="hand-zone" hidden>
+        <h2 class="sr">Your hand</h2>
+        <div id="hand" class="hand"></div>
+        <div class="row playbar"><button type="button" id="play" class="btn gold"></button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Original dark deck by default. The optional official deck is from
+    <a href="https://www.cardsagainsthumanity.com" rel="noreferrer">Cards Against Humanity</a>,
+    <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/" rel="noreferrer">CC BY-NC-SA 2.0</a>.
+    Horrible Hands is not affiliated with or endorsed by Cards Against Humanity.
+  </footer>
+</body>
+</html>
