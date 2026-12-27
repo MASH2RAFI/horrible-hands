@@ -6,7 +6,7 @@ The site is not called Cards Against Humanity (trademark); it credits the deck i
 
 ## Stack (fixed)
 - Node 26, **zero npm dependencies**, ESM. `node server.js` (PORT env, default 3000).
-- Live updates: Server-Sent Events. Actions: POST JSON. No build step, no framework.
+- Live updates: the browser polls. Actions: POST JSON. No build step, no framework.
 - Frontend: `public/index.html`, `public/style.css`, `public/app.js`. No external requests (no CDN, no web fonts).
 
 ## Files and owners
@@ -19,12 +19,12 @@ The site is not called Cards Against Humanity (trademark); it credits the deck i
 All POST bodies JSON; errors are `{"error":"message"}` with 4xx.
 - `POST /api/create` `{name}` -> `{room, token}`
 - `POST /api/join` `{room, name}` -> `{room, token}`
-- `GET  /api/events?room=R&token=T` -> SSE; every message is the full state for that player
+- `GET  /api/state?room=R&token=T` -> the full state for that player (polled)
 - `POST /api/action` `{room, token, type, ...}` -> `{ok:true}`
   - `start` (host, >=3 seats counting bots), `addBot` (host, lobby or any time), `submit {cards:[handIndex,...]}` (in read order),
     `judge {index}` (czar only, index into state.submissions), `next` (any player, in `result` phase), `leave`
 
-## State sent over SSE (per player)
+## State returned by `/api/state` (per player)
 ```
 { room, phase: "lobby"|"play"|"judge"|"result"|"over",
   you: playerId, host: playerId, czar: playerId|null, round: n, target: 7,
@@ -48,6 +48,8 @@ All POST bodies JSON; errors are `{"error":"message"}` with 4xx.
 
 ## Security floor
 Validate all input (names <= 20 chars, body size cap, types, indices), unguessable tokens (crypto),
-cap rooms and players (<= 12 seats),
-cap connections and request time, limit create/failed join per IP, drop SSE streams over 64 KiB unread, no path traversal in static serving, render all names/cards with
+cap players (<= 12 seats),
+cap connections and request time, limit create/failed join per IP, no path traversal in static serving, render all names/cards with
 textContent (never innerHTML), sensible security headers/CSP.
+
+Storage: `store.js`. A room is one Redis key, written with compare-and-swap; no timers, so due events apply on the next request.

@@ -34,29 +34,31 @@ you show as "away", for up to 5 minutes. Anyone with the room code can claim an 
 To edit a deck, change its JSON file and restart. A blank is `_____`; `pick` is how many cards answer it.
 The official deck was read from the print file by OCR; its white cards were only spot-checked.
 
-## LAN and internet
+## Deploy on Vercel
+1. Link the project and add **Upstash for Redis** from the Vercel Marketplace (it sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`).
+2. Push, or run `vercel deploy`.
 
-- LAN: friends open `http://<your-ip>:3000` (allow the port in your firewall). Open that address
-  yourself too, so the invite link you copy works for them.
-- Internet: the server speaks plain HTTP. Put it behind a TLS proxy (for example
-  `caddy reverse-proxy --from cards.example.com --to localhost:3000`); seat tokens travel in the URL of
-  the event stream, so do not expose it without TLS, and keep query strings out of proxy logs.
-- Behind a proxy every player shares the proxy's address, so the per-IP limit below becomes one limit for
-  everyone. Raise `perMinute` in `createServer` and rate-limit at the proxy.
+Without those variables rooms are kept in memory, which is right for local play and wrong on Vercel.
+
+## LAN
+Friends open `http://<your-ip>:3000` (allow the port in your firewall). Open that address yourself too, so the
+invite link you copy works for them. To expose your own server to the internet, put it behind a TLS proxy.
 
 ## Limits
-
-- Games live in memory; restarting the server ends them.
-- 500 rooms, 12 seats per room, 1024 connections in total (one client can use them all up).
-- 20 room creations plus failed joins per IP per minute.
-- A client that stops reading (64 KiB unread) is disconnected.
+- The browser asks for updates every 1.5 seconds (8 in a hidden tab), so moves show with that delay.
+- Each request uses database commands; long sessions count against your Redis plan's quota.
+- A room is forgotten after an hour without activity. 12 seats per room.
+- A player silent for 20 seconds shows as away; after 5 minutes the seat is freed. A browser that freezes
+  background tabs can cause this.
+- 20 room creations plus failed joins per IP per minute. There is no cap on the total number of rooms.
 
 ## Project layout
 
 | Path | What it is |
 |---|---|
-| `server.js` | HTTP, live updates (Server-Sent Events) and limits |
+| `server.js` | HTTP, live updates (polled by the browser) and limits |
 | `game.js` | Rules |
+| `store.js` | Room storage: Upstash Redis, or memory |
 | `public/` | The browser client |
 | `data/` | Decks |
 | `test.js`, `SPEC.md` | Tests and the API contract |

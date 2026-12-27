@@ -5,7 +5,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const KEY = 'hh-session';
 
 let session = null;   // {room, token}
-let source = null;    // EventSource
+let source = null;    // the running poll loop
+let timer;
 let state = null;
 let picks = [];       // selected hand indices, in read order
 let judgePick = null;
@@ -171,6 +172,7 @@ async function act(type, extra) {
   busy = true;
   try {
     await post('/api/action', { ...session, type, ...extra });
+    source?.poll();
   } catch (e) {
     showError(e.message);
   } finally {
@@ -178,29 +180,38 @@ async function act(type, extra) {
   }
 }
 
+// Polls for state. A serverless host cannot be relied on to hold a stream open.
 function connect() {
-  source?.close();
-  source = new EventSource(`/api/events?${new URLSearchParams({ room: session.room, token: session.token })}`);
-  source.onopen = () => { $('net').hidden = true; };
-  source.onmessage = event => render(JSON.parse(event.data));
-  const mine = source;
-  mine.onerror = () => {
-    // CLOSED means the server refused the seat; otherwise EventSource retries by itself.
-    if (mine.readyState !== EventSource.CLOSED) {
-      $('net').hidden = false;
-      return;
-    }
-    // Delayed because a page being refreshed also reports CLOSED, and must keep its seat.
-    setTimeout(() => {
+  const mine = source = {};
+  const url = `/api/state?${new URLSearchParams({ room: session.room, token: session.token })}`;
+  let last = '';
+  mine.poll = async () => {
+    clearTimeout(timer);
+    try {
+      const res = await fetch(url);
       if (source !== mine) return;
-      goHome();
-      showError('That game has ended or your seat expired. Join again.');
-    }, 500);
+      if (res.status === 403 || res.status === 404) {
+        goHome();
+        showError('That game has ended or your seat expired. Join again.');
+        return;
+      }
+      if (!res.ok) throw new Error();
+      const text = await res.text();
+      if (source !== mine) return;
+      $('net').hidden = true;
+      if (text !== last) render(JSON.parse(last = text));
+    } catch {
+      if (source !== mine) return;
+      $('net').hidden = false;
+    }
+    clearTimeout(timer);
+    timer = setTimeout(mine.poll, document.hidden ? 8000 : 1500);
   };
+  mine.poll();
 }
 
-// A page restored by the back button comes back with its stream closed.
-addEventListener('pageshow', event => { if (event.persisted && session) connect(); });
+// Catch up at once when the tab comes back.
+addEventListener('visibilitychange', () => { if (!document.hidden) source?.poll(); });
 
 function enter(next) {
   session = next;
@@ -215,7 +226,7 @@ function enter(next) {
 }
 
 function goHome() {
-  source?.close();
+  clearTimeout(timer);
   source = session = state = null;
   handKey = tableKey = ''; // the next render resets the selections
   scores = {};

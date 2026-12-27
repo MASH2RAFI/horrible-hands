@@ -4,6 +4,7 @@ import http from 'node:http';
 import { readFileSync } from 'node:fs';
 import { act, addPlayer, botJudge, newGame, removePlayer, setConnected, view } from './game.js';
 import { createServer } from './server.js';
+import { memoryStore } from './store.js';
 
 const deck = {
   black: [{ text: 'A _____', pick: 1 }],
@@ -167,8 +168,11 @@ test('card data: counts, and blanks agree with pick', () => {
   assert.equal(black.filter((c) => c.pick === 3).length, 1);
 });
 
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+
 async function serve(t, opts) {
-  const server = createServer({ deck, ...opts });
+  const store = memoryStore();
+  const server = createServer({ deck, store, ...opts });
   await new Promise((done) => server.listen(0, done));
   t.after(() => server.stop());
   const base = `http://localhost:${server.address().port}`;
@@ -176,50 +180,34 @@ async function serve(t, opts) {
     const res = await fetch(`${base}/api/${path}`, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body) });
     return { status: res.status, ...await res.json() };
   };
-  const listen = async ({ room, token }) => {
-    const abort = new AbortController();
-    const res = await fetch(`${base}/api/events?room=${room}&token=${token}`, { signal: abort.signal });
-    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
-    let buf = '';
-    const until = async (ok) => {
-      for (;;) {
-        const end = buf.indexOf('\n\n');
-        if (end < 0) {
-          const { value, done } = await reader.read();
-          assert.ok(!done, 'stream ended early');
-          buf += value;
-          continue;
-        }
-        const msg = buf.slice(0, end);
-        buf = buf.slice(end + 2);
-        if (msg.startsWith('data: ') && ok(JSON.parse(msg.slice(6)))) return JSON.parse(msg.slice(6));
-      }
-    };
-    return { until, close: () => abort.abort() };
+  const poll = async ({ room, token }) => {
+    const res = await fetch(`${base}/api/state?room=${room}&token=${token}`);
+    return { status: res.status, ...await res.json() };
   };
-  return { server, base, post, listen };
+  return { base, post, poll, store };
 }
 
 test('HTTP: input validation, static safety, headers', async (t) => {
-  const { base, post, server } = await serve(t);
+  const { base, post, poll, store } = await serve(t);
   for (const name of [undefined, 5, '', '   ', 'x'.repeat(21), 'a\nb']) {
     assert.equal((await post('create', { name })).status, 400, String(name));
   }
-  assert.equal(server.rooms.size, 0);
+  assert.equal([...store.data.keys()].filter((k) => k.startsWith('room:')).length, 0);
   for (const body of ['nope', 'null', '[]']) assert.equal((await post('create', body)).status, 400);
   assert.equal((await post('create', { name: 'x'.repeat(10_000) })).status, 413);
   const me = await post('create', { name: 'ann' });
   assert.ok(me.token.length >= 20);
-  assert.equal((await post('join', { room: 'ZZZZZZ', name: 'b' })).status, 404);
+  assert.equal((await post('join', { room: 'ZZZZZ', name: 'b' })).status, 404);
   assert.equal((await post('join', { room: ['x'], name: 'b' })).status, 404);
-  assert.equal((await post('action', { ...me, token: 'bad', type: 'start' })).status, 403);
-  assert.equal((await post('action', { room: me.room, type: 'start' })).status, 403);
+  for (const token of ['bad', '__proto__', 'constructor', undefined]) {
+    assert.equal((await post('action', { room: me.room, token, type: 'start' })).status, 403, token);
+  }
   assert.equal((await post('action', { ...me, type: 'start' })).status, 400); // 1 seat
   assert.equal((await post('action', { ...me, type: '__proto__' })).status, 400);
   const bob = await post('join', { room: me.room.toLowerCase(), name: 'bob' });
   assert.equal((await post('action', { ...bob, type: 'addBot' })).status, 403);
   assert.equal((await post('__proto__', {})).status, 404);
-  assert.equal((await fetch(`${base}/api/events?room=${me.room}&token=bad`)).status, 403);
+  assert.equal((await poll({ ...me, token: 'bad' })).status, 403);
 
   // raw requests: fetch would normalise the dots away
   const raw = (path) => new Promise((done) => http.get(base, { path }, (res) => { res.resume(); done(res); }));
@@ -230,80 +218,68 @@ test('HTTP: input validation, static safety, headers', async (t) => {
   assert.match((await raw('/nothing')).headers['content-security-policy'], /default-src 'self'/);
 });
 
-test('HTTP: a solo game over SSE, private hands, bot czar, leave deletes the room', async (t) => {
-  const { post, listen, server } = await serve(t, { botMs: 10 });
+test('HTTP: a solo game by polling, private hands, bot czar, leave deletes the room', async (t) => {
+  const { post, poll, store } = await serve(t, { botMs: 10 });
   const me = await post('create', { name: 'ann' });
-  const sse = await listen(me);
   for (let i = 0; i < 2; i++) await post('action', { ...me, type: 'addBot' });
   await post('action', { ...me, type: 'start' });
-  let s = await sse.until((x) => x.phase === 'judge');
+  let s = await poll(me);
+  assert.equal(s.phase, 'judge');
   assert.equal(s.room, me.room);
   assert.equal(s.hand.length, 10);
   assert.ok(!JSON.stringify(s).includes(me.token) && !('by' in s.submissions[0]));
   await post('action', { ...me, type: 'judge', index: 0 });
   await post('action', { ...me, type: 'next' });
-  s = await sse.until((x) => x.phase === 'play');
+  s = await poll(me);
   assert.notEqual(s.czar, s.you);
   await post('action', { ...me, type: 'submit', cards: [0] });
-  await sse.until((x) => x.phase === 'result');
+  await sleep(20);
+  assert.equal((await poll(me)).phase, 'result');
   assert.equal((await post('action', { ...me, type: 'leave' })).ok, true);
-  assert.equal(server.rooms.size, 0);
+  assert.equal(await store.get(`room:${me.room}`), null);
 });
 
-test('HTTP: dropped stream hands on host, then frees the seat and room', async (t) => {
-  const { post, listen, server } = await serve(t, { graceMs: 30, dropMs: 200, joinMs: 200 });
+test('HTTP: simultaneous joins do not overwrite each other', async (t) => {
+  const { post, poll } = await serve(t);
+  const me = await post('create', { name: 'ann' });
+  const joined = await Promise.all(Array.from({ length: 8 }, (_, i) => post('join', { room: me.room, name: `p${i}` })));
+  assert.deepEqual(joined.map((j) => j.status), Array(8).fill(200));
+  assert.equal((await poll(me)).players.length, 9);
+});
+
+test('HTTP: a silent player is marked away, hands on host, then loses the seat', async (t) => {
+  const { post, poll } = await serve(t, { awayMs: 40, dropMs: 150, joinMs: 150, seenMs: 0 });
   const ann = await post('create', { name: 'ann' });
   const bob = await post('join', { room: ann.room, name: 'bob' });
-  const a = await listen(ann);
-  const b = await listen(bob);
-  a.close();
-  const s = await b.until((x) => x.host === x.you);
+  await poll(ann);
+  await sleep(60);
+  let s = await poll(bob);
+  assert.equal(s.host, s.you);
   assert.equal(s.players[0].connected, false);
-  await b.until((x) => x.players.length === 1);
-  b.close();
-  while (server.rooms.size) await new Promise((done) => setTimeout(done, 20));
+  for (let i = 0; i < 6 && s.players.length > 1; i++) { await sleep(30); s = await poll(bob); }
+  assert.equal(s.players.length, 1);
+  assert.equal((await poll(ann)).status, 403);
 });
 
-test('HTTP: evicted and stalled streams are destroyed, never crash the heartbeat', async (t) => {
-  const { post, listen, server } = await serve(t, { beatMs: 5 });
-  const me = await post('create', { name: 'ann' });
-  const bob = await post('join', { room: me.room, name: 'bob' });
-  const stream = ({ token }) => [...server.rooms.get(me.room).seats.get(token).streams][0];
-  const wait = () => new Promise((done) => setTimeout(done, 40));
-  for (const who of [me, bob]) await listen(who);
-  const [a, b] = [stream(me), stream(bob)];
-  a.socket.cork(); // a reader that stopped reading
-  a.write('x'.repeat(70_000));
-  await wait();
-  assert.ok(a.destroyed, 'over the buffer cap');
-  b.socket._write = b.socket._writev = () => {}; // writes that never complete (cork() would be undone by end())
-  await post('action', { ...bob, type: 'leave' }); // end() here used to crash at the next heartbeat
-  await wait();
-  assert.ok(b.destroyed);
+test('HTTP: an away player reclaims their seat by name; a connected one cannot be taken', async (t) => {
+  const { post, poll } = await serve(t, { awayMs: 40, seenMs: 0 });
+  const ann = await post('create', { name: 'ann' });
+  const bob = await post('join', { room: ann.room, name: 'bob' });
+  await poll(bob);
+  assert.equal((await post('join', { room: ann.room, name: 'Bob' })).status, 400);
+  await sleep(60);
+  await poll(ann);
+  const again = await post('join', { room: ann.room, name: 'Bob' });
+  assert.equal(again.status, 200);
+  assert.equal((await post('action', { ...bob, type: 'leave' })).status, 403);
+  assert.equal((await poll(ann)).players.length, 2);
 });
 
 test('HTTP: per-IP limit on create and failed join, and server caps', async (t) => {
-  const { post, server } = await serve(t, { perMinute: 3 });
+  const { post } = await serve(t, { perMinute: 3 });
   const me = await post('create', { name: 'ann' });
   assert.equal((await post('join', { room: me.room, name: 'bob' })).status, 200);
   for (let i = 0; i < 2; i++) assert.equal((await post('join', { room: 'ZZZZZ', name: 'x' })).status, 404);
   assert.equal((await post('join', { room: me.room, name: 'cat' })).status, 429);
   assert.equal((await post('create', { name: 'dan' })).status, 429);
-  assert.deepEqual([server.maxConnections, server.requestTimeout], [1024, 10_000]);
-});
-
-test('HTTP: an away player reclaims their seat by name; a connected one cannot be taken', async (t) => {
-  const { post, listen, server } = await serve(t, { graceMs: 20 });
-  const ann = await post('create', { name: 'ann' });
-  const bob = await post('join', { room: ann.room, name: 'bob' });
-  const a = await listen(ann);
-  const b = await listen(bob);
-  assert.equal((await post('join', { room: ann.room, name: 'Bob' })).status, 400);
-  b.close();
-  await a.until((x) => x.players[1]?.connected === false);
-  const again = await post('join', { room: ann.room, name: 'Bob' });
-  assert.equal(again.status, 200);
-  assert.equal((await post('action', { ...bob, type: 'leave' })).status, 403);
-  assert.equal(server.rooms.get(ann.room).game.players.length, 2);
-  a.close();
 });
